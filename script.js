@@ -3,6 +3,7 @@
  */
 
 const menuButton = document.querySelector('.menu-toggle');
+menuButton.hidden = false;
 const primaryNav = document.querySelector('#primary-nav');
 const yearElement = document.querySelector('#year');
 
@@ -53,7 +54,7 @@ if (menuButton && primaryNav) {
 
   // Reset the mobile menu when returning to a desktop layout.
   window.addEventListener('resize', () => {
-    if (window.innerWidth > 650) {
+    if (window.innerWidth > 820) {
       closeMenu();
     }
   });
@@ -146,6 +147,98 @@ if ('IntersectionObserver' in window) {
       observer.unobserve(entry.target);
     }
   }, { threshold: 0.12 });
-  document.querySelectorAll('h2, .skill-card, .project-card, .goal-item')
+  document.querySelectorAll('h2, article, li')
     .forEach((element) => observer.observe(element));
+}
+
+// Color preference stays on this device.
+const theme = document.querySelector('#theme');
+function applyTheme(light) {
+  document.documentElement.classList.toggle('light', light);
+  theme.textContent = light ? '☾' : '☼';
+  theme.setAttribute('aria-label', light ? 'Switch to dark mode' : 'Switch to light mode');
+  document.querySelector('meta[name="theme-color"]').content = light ? '#f7faf9' : '#06111f';
+}
+theme.hidden = false;
+try { applyTheme(localStorage.getItem('jp-theme') === 'light'); } catch { applyTheme(false); }
+theme.addEventListener('click', () => {
+  const light = !document.documentElement.classList.contains('light');
+  applyTheme(light);
+  try { localStorage.setItem('jp-theme', light ? 'light' : 'dark'); } catch {}
+});
+
+// A small, fixed set of local commands. No user input is executed.
+const terminal = document.querySelector('#terminal');
+terminal.hidden = false;
+terminal.addEventListener('submit', event => {
+  event.preventDefault();
+  const field = terminal.querySelector('input');
+  const command = field.value.trim().toLowerCase();
+  const replies = new Map([
+    ['help', 'Commands: profile, skills, projects, goals, contact, clear'],
+    ['profile', 'Joseph Paris · Computer Applications student'],
+    ['skills', 'HTML, CSS, JavaScript · Learning C, C++, C# and Python'],
+    ['projects', 'ROEH 111 · Open Door Church · Joseph Paris'],
+    ['goals', 'Write cleaner code, test with people and learn from feedback.'],
+    ['contact', 'Josephparis28@gmail.com'],
+    ['clear', '']
+  ]);
+  const index = ['profile', 'projects', 'goals'].indexOf(command);
+  if (index >= 0) showPreview(index);
+  terminal.querySelector('output').textContent = replies.get(command) ?? 'Unknown command. Try help.';
+  field.value = '';
+  field.focus();
+});
+
+const filters = document.querySelector('.filters');
+filters.hidden = false;
+filters.querySelectorAll('button').forEach(button => {
+  button.addEventListener('click', () => {
+    for (const option of filters.children) option.setAttribute('aria-pressed', String(option === button));
+    for (const card of document.querySelectorAll('article')) {
+      card.hidden = button.textContent !== 'All' && button.textContent !== card.dataset.category;
+    }
+  });
+});
+
+// Create a single live project frame only when requested.
+const dialog = document.querySelector('dialog');
+const stage = dialog.querySelector('.stage');
+const sizes = [...dialog.querySelectorAll('.sizes button')];
+let previewWidth;
+function fitPreview() {
+  const frame = stage.firstElementChild;
+  if (!frame || !stage.clientWidth) return;
+  const scale = Math.min(1, stage.clientWidth / previewWidth);
+  frame.style.width = previewWidth + 'px';
+  frame.style.height = Math.ceil(stage.clientHeight / scale) + 'px';
+  frame.style.left = (stage.clientWidth - previewWidth * scale) / 2 + 'px';
+  frame.style.transform = 'scale(' + scale + ')';
+  sizes.forEach(b => b.setAttribute('aria-pressed', String(+b.value === previewWidth)));
+}
+sizes.forEach(button => button.addEventListener('click', () => {
+  previewWidth = +button.value;
+  fitPreview();
+}));
+window.addEventListener('resize', fitPreview);
+dialog.querySelector('#close').addEventListener('click', () => dialog.close());
+dialog.addEventListener('close', () => stage.replaceChildren());
+if (window.self === window.top && dialog.showModal) {
+  document.querySelectorAll('.launch').forEach(button => {
+    const name = button.closest('article').querySelector('h3').textContent;
+    button.hidden = false;
+    button.setAttribute('aria-label', 'Preview ' + name);
+    button.addEventListener('click', () => {
+      const url = button.previousElementSibling.href;
+      dialog.querySelector('#project-name').textContent = name;
+      dialog.querySelector('#external').href = url;
+      const frame = document.createElement('iframe');
+      frame.title = name + ' website';
+      frame.src = url;
+      stage.replaceChildren(frame);
+      previewWidth = window.innerWidth < 700 ? 390 : 1280;
+      dialog.showModal();
+      fitPreview();
+    });
+  });
 }

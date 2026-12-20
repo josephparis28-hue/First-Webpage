@@ -1,0 +1,25 @@
+JOSEPH PARIS
+Computer Applications student | Web development
+Josephparis28@gmail.com  ·  https://github.com/josephparis28-hue
+
+PROFILE
+I build responsive, accessible websites for businesses and communities.
+
+SKILLS
+Web development: HTML, CSS, JavaScript, responsive design, GitHub Pages
+Accessibility: semantic markup, keyboard navigation, reduced motion
+Programming coursework and interests: C, C++, C#, Python
+
+SELECTED PROJECTS
+
+ROEH 111
+I built a service selector so visitors can compare the three paths and jump to the right page.
+https://josephparis28-hue.github.io/ROEH-111-Website/
+
+Open Door Church
+I grouped the weekly schedule with Google Maps, Apple Maps and a copy-address option.
+https://josephparis28-hue.github.io/Open-Door/
+
+Joseph Paris
+I built a keyboard-friendly code explorer and a rotating 3D knot to demonstrate JavaScript and canvas drawing.
+https://josephparis28-hue.github.io/First-Webpage/
