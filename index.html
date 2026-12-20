@@ -17,8 +17,8 @@
 
   <title>Joseph Paris | Developer Portfolio</title>
 
-  <link rel="stylesheet" href="style.css">
-  <script src="script.js" defer></script>
+  <link rel="stylesheet" href="style.css?v=20261220">
+  <script src="script.js?v=20261220" defer></script>
 </head>
 <body>
   <div id="top" aria-hidden="true"></div>
@@ -96,38 +96,63 @@
         </div>
       </div>
 
-      <!-- Decorative code illustration -->
-      <div class="hero-visual" aria-hidden="true">
+      <div class="hero-visual">
         <div class="orbit orbit-one"></div>
         <div class="orbit orbit-two"></div>
         <div class="visual-glow"></div>
-
-        <div class="code-window">
-          <div class="window-bar">
+        <div class="code-window" role="region" aria-label="Explore my portfolio">
+          <div class="window-bar" aria-hidden="true">
             <span class="window-dots"><i></i><i></i><i></i></span>
             <span>portfolio.js</span>
-            <span class="window-symbol">⌘</span>
+            <span class="window-symbol">&lt;/&gt;</span>
           </div>
-
-          <div class="window-code">
-            <div><span class="ln">01</span><span class="purple">const</span> developer = {</div>
-            <div><span class="ln">02</span>  name: <span class="green">'Joseph Paris'</span>,</div>
-            <div><span class="ln">03</span>  focus: <span class="green">'Web development'</span>,</div>
-            <div><span class="ln">04</span>  values: [</div>
-            <div><span class="ln">05</span>    <span class="green">'Accessibility'</span>,</div>
-            <div><span class="ln">06</span>    <span class="green">'Purpose'</span>,</div>
-            <div><span class="ln">07</span>    <span class="green">'Growth'</span></div>
-            <div><span class="ln">08</span>  ]</div>
-            <div><span class="ln">09</span>};</div>
-            <div><span class="ln">10</span><span class="cursor-block">▍</span></div>
+          <div class="switcher" role="group" aria-label="Choose a preview">
+            <a href="#about">Profile</a>
+            <a href="#projects">Projects</a>
+            <a href="#goals">Goals</a>
           </div>
-        </div>
-
-        <div class="floating-pill pill-top">
-          <span>✧</span> Design + Code
-        </div>
-        <div class="floating-pill pill-bottom">
-          <span>✓</span> Built with intention
+          <div id="preview-about" class="preview">
+            <div class="window-code" aria-hidden="true">
+              <div><span class="ln">01</span><span class="purple">const</span> developer = {</div>
+              <div><span class="ln">02</span>  name: <span class="green">'Joseph Paris'</span>,</div>
+              <div><span class="ln">03</span>  focus: <span class="green">'Web development'</span>,</div>
+              <div><span class="ln">04</span>  values: [</div>
+              <div><span class="ln">05</span>    <span class="green">'Accessibility'</span>,</div>
+              <div><span class="ln">06</span>    <span class="green">'Purpose'</span>,</div>
+              <div><span class="ln">07</span>    <span class="green">'Growth'</span></div>
+              <div><span class="ln">08</span>  ]</div>
+              <div><span class="ln">09</span>};</div>
+            </div>
+            <a class="preview-link" href="#about">More about me <span aria-hidden="true">↓</span></a>
+          </div>
+          <div id="preview-projects" class="preview" hidden>
+            <div class="window-code" aria-hidden="true">
+              <div><span class="ln">01</span><span class="purple">const</span> projects = [</div>
+              <div><span class="ln">02</span>  {</div>
+              <div><span class="ln">03</span>    name: <span class="green">'ROEH 111'</span>,</div>
+              <div><span class="ln">04</span>    type: <span class="green">'Business site'</span></div>
+              <div><span class="ln">05</span>  }, {</div>
+              <div><span class="ln">06</span>    name: <span class="green">'Joseph Paris'</span>,</div>
+              <div><span class="ln">07</span>    type: <span class="green">'Portfolio'</span></div>
+              <div><span class="ln">08</span>  }</div>
+              <div><span class="ln">09</span>];</div>
+            </div>
+            <a class="preview-link" href="#projects">Explore my projects <span aria-hidden="true">↓</span></a>
+          </div>
+          <div id="preview-goals" class="preview" hidden>
+            <div class="window-code" aria-hidden="true">
+              <div><span class="ln">01</span><span class="purple">const</span> goals = {</div>
+              <div><span class="ln">02</span>  practice: <span class="green">'Clean code'</span>,</div>
+              <div><span class="ln">03</span>  design: <span class="green">'For people'</span>,</div>
+              <div><span class="ln">04</span>  learnBy: [</div>
+              <div><span class="ln">05</span>    <span class="green">'Building sites'</span>,</div>
+              <div><span class="ln">06</span>    <span class="green">'Testing ideas'</span>,</div>
+              <div><span class="ln">07</span>    <span class="green">'Getting feedback'</span></div>
+              <div><span class="ln">08</span>  ]</div>
+              <div><span class="ln">09</span>};</div>
+            </div>
+            <a class="preview-link" href="#goals">See my goals <span aria-hidden="true">↓</span></a>
+          </div>
         </div>
       </div>
     </section>
@@ -261,7 +286,7 @@
               </p>
               <a
                 class="project-link"
-                href="https://josephparis28-hue.github.io/Roeh-111/"
+                href="https://josephparis28-hue.github.io/ROEH-111-Website/"
                 target="_blank"
                 rel="noopener noreferrer"
               >

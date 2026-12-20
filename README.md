@@ -26,7 +26,7 @@ The site introduces who I am, highlights what I am learning, shares examples of 
 
 - Responsive layouts for desktop, tablet, and mobile screens.
 - Sticky navigation with section links and a mobile menu.
-- Hero section with clear calls to action.
+- Interactive code window with Profile, Projects, and Goals previews. Use the arrow keys, Home, or End to switch previews.
 - Project cards with project descriptions, status labels, and links.
 - Coordinated navy, teal, and light background sections.
 - Keyboard-accessible navigation controls, visible focus styles, a skip-to-content link, and semantic page sections.
@@ -38,7 +38,7 @@ The site introduces who I am, highlights what I am learning, shares examples of 
 
 - **HTML5:** Semantic structure and website content.
 - **CSS3:** Layouts, colors, typography, responsive breakpoints, and visual effects.
-- **JavaScript (vanilla):** Accessible mobile menu behavior and automatic copyright year. Scrolling works without JavaScript.
+- **JavaScript (vanilla):** Portfolio previews, reading progress, current section highlighting, entrance animations, mobile navigation, and automatic copyright year. Scrolling works without JavaScript.
 - **Google Fonts:** Manrope and DM Sans; local/system font fallbacks are also provided.
 - **GitHub Pages:** Static website hosting.
 
@@ -50,7 +50,7 @@ No npm installation, build process, server, database, or API key is required.
 First-Webpage/
 ├── index.html    # Portfolio content and page structure
 ├── style.css     # Styles, layout, and responsive design
-├── script.js     # Mobile navigation and footer year
+├── script.js     # Navigation, previews, progress, and footer year
 └── README.md     # Project overview and setup instructions
 ```
 
@@ -96,7 +96,7 @@ Before publishing major updates, check that:
 ## Projects Featured
 
 - **[Joseph Paris Portfolio](https://josephparis28-hue.github.io/First-Webpage/)** — this site; ongoing improvements.
-- **[ROEH 111 Digital Revamp](https://josephparis28-hue.github.io/Roeh-111/)** — featured business website project; marked *In progress*.
+- **[ROEH 111 Digital Revamp](https://josephparis28-hue.github.io/ROEH-111-Website/)** — featured business website project; marked *In progress*.
 
 ## Current Scope and Future Improvements
 
