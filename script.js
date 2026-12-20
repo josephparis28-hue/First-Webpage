@@ -3,7 +3,7 @@
  */
 
 const menuButton = document.querySelector('.menu-toggle');
-menuButton.hidden = false;
+if (menuButton) menuButton.hidden = false;
 const primaryNav = document.querySelector('#primary-nav');
 const yearElement = document.querySelector('#year');
 
@@ -195,7 +195,7 @@ filters.hidden = false;
 filters.querySelectorAll('button').forEach(button => {
   button.addEventListener('click', () => {
     for (const option of filters.children) option.setAttribute('aria-pressed', String(option === button));
-    for (const card of document.querySelectorAll('article')) {
+    for (const card of document.querySelectorAll('#projects .cards article')) {
       card.hidden = button.textContent !== 'All' && button.textContent !== card.dataset.category;
     }
   });
@@ -242,3 +242,42 @@ if (window.self === window.top && dialog.showModal) {
     });
   });
 }
+
+/* Kingdom Ascension: progressive, reversible scroll illumination. */
+(() => {
+  const preference = matchMedia('(prefers-reduced-motion: reduce)');
+  const chapters = [...document.querySelectorAll('.ascension-chapter')];
+  const hero = document.querySelector('.hero');
+  const visible = new Set();
+  let frame = 0;
+  const paint = () => {
+    frame = 0;
+    if (preference.matches || document.hidden) return;
+    const height = innerHeight;
+    for (const el of visible) {
+      const rect = el.getBoundingClientRect();
+      const progress = Math.max(0, Math.min(1, (height - rect.top) / (height + rect.height)));
+      el.style.setProperty('--ascension-progress', progress.toFixed(3));
+    }
+  };
+  const queue = () => { if (!frame && !preference.matches && !document.hidden) frame = requestAnimationFrame(paint); };
+  if ('IntersectionObserver' in window) {
+    const observer = new IntersectionObserver(entries => {
+      for (const entry of entries) {
+        if (entry.isIntersecting) visible.add(entry.target);
+        else visible.delete(entry.target);
+      }
+      queue();
+    }, { rootMargin: '80px' });
+    [hero, ...chapters].filter(Boolean).forEach(el => observer.observe(el));
+    addEventListener('scroll', queue, {passive:true});
+    addEventListener('resize', queue);
+    document.addEventListener('visibilitychange', queue);
+    preference.addEventListener('change', () => {
+      if (preference.matches) {
+        cancelAnimationFrame(frame); frame = 0;
+        [hero, ...chapters].filter(Boolean).forEach(el => el.style.removeProperty('--ascension-progress'));
+      } else queue();
+    });
+  }
+})();
