@@ -93,15 +93,17 @@ section:not(.hero) { padding-block: clamp(74px,8vw,130px); }
 }
 #faith :is(.label, h2 span) { color: var(--gold); }
 .reflection { border-left: 2px solid var(--gold); padding-left: clamp(18px, 3vw, 40px); }
-.baptism {
+.testimony {
   margin: 0 0 32px;
   padding-bottom: 32px;
   border-bottom: 1px solid var(--line);
-  font: 400 clamp(32px, 3.6vw, 50px)/1.2 Georgia, serif;
+  font: 400 clamp(27px, 2.65vw, 38px)/1.3 Georgia, serif;
   letter-spacing: -.025em;
   color: var(--ink);
 }
-.baptism time { display: block; color: var(--gold); }
+.testimony p { margin: 0; color: inherit; text-wrap: pretty; }
+.testimony p + p { margin-top: .8em; }
+.testimony time { color: var(--gold); white-space: nowrap; }
 .reflection p:last-child { margin-bottom: 0; }
 .reflection a, #about p a { color: var(--accent); font-size: inherit; text-decoration: underline; text-underline-offset: 4px; }
 .large { margin-top: 0; font-size: clamp(22px,2vw,30px); line-height: 1.4; letter-spacing: -.025em; color: var(--ink); }
