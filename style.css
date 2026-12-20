@@ -87,6 +87,14 @@ figcaption { position: absolute; bottom: 0; right: 0; gap: 12px; color: var(--so
 section:not(.hero) { padding-block: clamp(74px,8vw,130px); }
 .band { background: var(--surface); border-block: 1px solid var(--line); }
 .split { display: grid; grid-template-columns: 44% 49%; justify-content: space-between; align-items: start; }
+#faith {
+  border-top: 1px solid var(--line);
+  background: radial-gradient(ellipse at 12% 40%, #c8a96a15, transparent 60%);
+}
+#faith :is(.label, h2 span) { color: var(--gold); }
+.reflection { border-left: 2px solid var(--gold); padding-left: clamp(18px, 3vw, 40px); }
+.reflection p:last-child { margin-bottom: 0; }
+.reflection a, #about p a { color: var(--accent); font-size: inherit; text-decoration: underline; text-underline-offset: 4px; }
 .large { margin-top: 0; font-size: clamp(22px,2vw,30px); line-height: 1.4; letter-spacing: -.025em; color: var(--ink); }
 details { border-top: 1px solid var(--line); padding: 20px 0; }
 summary { display: flex; justify-content: space-between; font-weight: 700; list-style: none; }
@@ -136,6 +144,7 @@ li:last-child { padding-bottom: 0; border-color: transparent; }
 #contact .actions { margin-top: 32px; }
 footer { font-size: 15px; color: var(--soft); }
 @media(max-width: 960px) {
+  nav { gap: 14px; font-size: 13px; }
   .cards { grid-template-columns: repeat(2,minmax(0,1fr)); }
   .tools { gap: 4px; }
   .intro { min-height: auto; padding-block: 70px; }
