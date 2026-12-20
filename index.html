@@ -20,10 +20,22 @@
   <link rel="canonical" href="https://josephparis28-hue.github.io/First-Webpage/">
   <meta property="og:url" content="https://josephparis28-hue.github.io/First-Webpage/">
   <link rel="stylesheet" href="style.css?v=faith3">
-  <script defer src="script.js?v=excellence2"></script>
+  <script defer src="script.js?v=ascension2"></script>
   <script defer src="sculpture.js?v=excellence2"></script>
 <style>
 .hero{position:relative;isolation:isolate;overflow:hidden}.hero::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse at 70% 0%,#d8b76b30,transparent 65%),radial-gradient(ellipse at 15% 90%,#477fa62a,transparent 60%);animation:ascension-light 9s ease-in-out 2 alternate}.ascension-journey{display:grid;gap:1.25rem}.ascension-chapter{position:relative;padding:clamp(1rem,3vw,2rem);margin-block:1rem;border:1px solid #b89a5560;border-radius:16px;background:linear-gradient(135deg,transparent,#b89a5512);transition:transform .35s,border-color .35s,box-shadow .35s}.ascension-chapter:hover,.ascension-chapter:focus-within{border-color:#b89a55;box-shadow:0 12px 40px #b89a551c}.ascension-chapter::before{content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;background:radial-gradient(ellipse at top right,#b89a55,transparent 70%);opacity:calc(.025 + var(--chapter,3)*.018)}.ascension-chapter h3{margin-top:0}.ascension-chapter a{position:relative}.ascension-chapter a:hover{text-decoration-thickness:2px}.hero .copy>*{animation:ascension-rise .8s both}.hero .copy>*:nth-child(2){animation-delay:.12s}.hero .copy>*:nth-child(3){animation-delay:.24s}.hero .copy>*:nth-child(4){animation-delay:.36s}@keyframes ascension-rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}@keyframes ascension-light{from{opacity:.45;transform:scale(1)}to{opacity:1;transform:scale(1.06)}}@media(prefers-reduced-motion:reduce){.hero::before,.hero .copy>*{animation:none!important}.ascension-chapter{transition:none}}
+
+/* Scroll-linked lighting never obscures reading or keyboard focus. */
+@media(prefers-reduced-motion:no-preference){
+.hero::before{animation:none;opacity:calc(.85 - var(--ascension-progress,0)*.35);transform:translateY(calc(var(--ascension-progress,0)*24px))}
+.ascension-chapter::before{opacity:calc(.025 + var(--chapter,3)*.018 + var(--ascension-progress,0)*.09);transform:scale(calc(.97 + var(--ascension-progress,0)*.03))}
+.ascension-chapter.revealed{animation:ascension-rise .65s ease-out both}
+}
+.ascension-chapter{min-width:0;overflow-wrap:anywhere}
+.ascension-chapter a{display:inline; text-decoration:underline;text-underline-offset:.2em}
+@media(max-width:820px){.reflection{padding-left:12px}.ascension-chapter{padding:16px}}
+@media(forced-colors:active){.ascension-chapter::before,.hero::before{display:none}.ascension-chapter{border:1px solid CanvasText}}
+@media(prefers-reduced-motion:reduce){.ascension-chapter::before,.hero::before{transform:none!important;animation:none!important}}
 </style></head>
 <body id="top">
   <a class="skip" href="#main-content">Skip to content</a>
